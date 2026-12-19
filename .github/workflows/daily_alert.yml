@@ -1,0 +1,25 @@
+name: Daily Nifty 50 Alert
+
+on:
+  schedule:
+    # Mon-Fri 10:30 AM UTC = 4:00 PM IST
+    - cron: '30 10 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install yfinance pandas requests
+
+      - name: Run alert scanner
+        run: python scanner_alert.py
